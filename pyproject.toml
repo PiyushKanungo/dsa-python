@@ -1,0 +1,48 @@
+[project]
+name = "example"
+version = "0.1.0"
+description = "Replace with what this project does."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "pre-commit==4.7.0",
+  "pyright==1.1.414",
+  "pytest==9.2.0",
+  "ruff==0.17.8",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+  "E", "W", "F",  # pycodestyle, pyflakes
+  "I",            # import order
+  "B",            # likely bugs
+  "UP",           # modern syntax
+  "SIM",          # simpler code
+  "N",            # naming
+  "C4",           # comprehensions
+  "PT",           # pytest style
+  "RUF",          # ruff's own rules
+  "T20",          # no print() in library code
+  "PL",           # pylint rules
+  "ERA",          # no commented-out code
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]  # literal values are fine in tests
+"scripts/**" = ["T20"]    # scripts talk to the terminal
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

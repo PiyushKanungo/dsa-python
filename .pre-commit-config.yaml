@@ -34,6 +34,12 @@ repos:
         additional_dependencies: [pyright==1.1.414, pytest==9.2.0]
         pass_filenames: false
         types: [python]
+      - id: check-solutions
+        name: check solutions and update the README index
+        entry: python scripts/check_solutions.py
+        language: python
+        pass_filenames: false
+        always_run: true
       - id: pytest
         name: pytest
         entry: pytest

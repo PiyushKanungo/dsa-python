@@ -1,7 +1,7 @@
 [project]
-name = "example"
+name = "dsa-python"
 version = "0.1.0"
-description = "Replace with what this project does."
+description = "DSA practice in Python: LeetCode and Codeforces solutions with tests."
 requires-python = ">=3.12"
 dependencies = []
 
@@ -36,13 +36,15 @@ select = [
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PLR2004"]  # literal values are fine in tests
 "scripts/**" = ["T20"]    # scripts talk to the terminal
+"src/dsa/**" = ["PLR2004"] # problem constraints are literal numbers
 
 [tool.pyright]
 include = ["src", "tests", "scripts"]
 typeCheckingMode = "strict"
 pythonVersion = "3.12"
+extraPaths = ["src", "scripts"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "scripts"]
 testpaths = ["tests"]
 addopts = "-q"
